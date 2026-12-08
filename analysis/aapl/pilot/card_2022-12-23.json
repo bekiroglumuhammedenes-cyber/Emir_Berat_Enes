@@ -1,0 +1,12 @@
+{
+  "symbol": "AAPL",
+  "origin_date": "2022-12-23",
+  "origin_event": "after Nasdaq regular session close",
+  "target_date": "2022-12-27",
+  "unit": "USD, adjusted close",
+  "origin_adj_close": 131.860001,
+  "naive": 131.860001,
+  "ridge": 131.88305732590072,
+  "arima": 131.88859606858338,
+  "actual": 130.029999
+}

@@ -1,0 +1,22 @@
+{
+  "source_csv_sha256": "cb6d83535f2df947a982299bc30a9b532c7ffed9642733c6f5fb3657c4a457fc",
+  "first_input": "2010-01-04",
+  "last_input": "2022-12-29",
+  "symbol": "AAPL",
+  "price_field": "adj_close",
+  "mode": "pilot",
+  "horizon": "next observed trading session after close",
+  "folds": {
+    "2020-01-01": {
+      "train_pairs": 2495,
+      "first_train_target": "2010-02-03",
+      "last_train_target": "2019-12-31",
+      "first_test_target": "2020-01-02",
+      "last_test_target": "2022-12-29",
+      "test_pairs": 755,
+      "ridge_fit_seconds": 0.1164,
+      "arima_fit_seconds": 0.3389,
+      "arima_train_closes": 2516
+    }
+  }
+}

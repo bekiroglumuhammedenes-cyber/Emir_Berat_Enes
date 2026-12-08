@@ -13,6 +13,8 @@ Kastamonu Üniversitesi Tosya Meslek Yüksekokulu Robotik ve Yapay Zeka Bölüm�
 
 ## Proje içeriği
 
+Apple'ın bir sonraki işlem seansını tahmin eden deney için [yöntem ve sonuçlar](analysis/aapl/README.md), [veri denetimi](analysis/aapl/AAPL_VERI_KONTROLU.md) ve [çalıştırılmış pilot notebook](notebooks/aapl_pilot_verified.ipynb) bulunur. Üç yöntemin 752 doğrulama seansındaki en düşük MAE'si son kapanış kuralına aittir. Seçilen kural 2026'daki 234 tamamlanmış test seansında 3,5399 USD ortalama mutlak hata vermiştir.
+
 - [14 şirketin günlük hisse verileri](data/big_tech_stock_prices.csv)
 - [Makroekonomik veri dosyası](data/DATA.csv)
 - [Temizlenmiş ve aylık makro verileriyle birleştirilmiş veri](data/big_tech_stock_macro_cleaned.csv)

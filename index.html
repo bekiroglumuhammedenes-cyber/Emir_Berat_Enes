@@ -16,6 +16,25 @@
 .chart-values span{white-space:nowrap}
 .chart-values i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .tosya-link{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:8px;background:#a61e2b;color:white;font-weight:700;text-decoration:none}.tosya-link:hover,.tosya-link:focus-visible{background:#811622}
+
+    #aapl-2026 .data-table :is(td,th) { white-space: normal; }
+    .pilot-card { scroll-margin-top: 20px; }
+    .pilot-dates, .pilot-prices { display: grid; gap: 16px; margin: 0; }
+    .pilot-dates { grid-template-columns: repeat(2,minmax(0,1fr)); margin-bottom: 20px; }
+    .pilot-prices { grid-template-columns: repeat(4,minmax(0,1fr)); padding: 16px 0; border-block: 1px solid var(--line); }
+    .pilot-card dt { font-size: 13px; color: var(--muted); }
+    .pilot-card dd { margin: 4px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .pilot-prices dd { font-size: clamp(20px,3vw,30px); }
+    .pilot-note { font-size: 14px; margin: 16px 0 0; }
+    .pilot-method { margin-top: 10px; font-size: 14px; }
+    .pilot-method summary { color: #821b28; font-weight: 650; cursor: pointer; width: fit-content; }
+    .pilot-method summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .pilot-method p { max-width: 78ch; }
+    @media(max-width:560px) {
+      .pilot-dates, .pilot-prices { grid-template-columns: 1fr; gap: 10px; }
+      .pilot-prices > div { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+      .pilot-prices dd { white-space:nowrap; }
+    }
 </style>
 </head>
 <body>
@@ -23,7 +42,7 @@
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Big Tech hisse analizi ana sayfa"><span class="mark">BT</span><span>Big Tech <span style="color:var(--red)">Analysis</span></span></a>
       <nav class="nav" aria-label="Ana menü">
-        <a href="#analiz">Veri analizi</a><a href="#korelasyon">Korelasyon</a><a href="#api">API</a><a href="slides/borsa_big_tech_sunum.html">Sunum</a><a class="repo-link" href="https://github.com/bekiroglumuhammedenes-cyber/Emir_Berat_Enes">GitHub deposu</a>
+        <a href="#analiz">Veri analizi</a><a href="#korelasyon">Korelasyon</a><a href="#tahmin-karti">Tahmin örneği</a><a href="#api">API</a><a href="slides/borsa_big_tech_sunum.html">Sunum</a><a class="repo-link" href="https://github.com/bekiroglumuhammedenes-cyber/Emir_Berat_Enes">GitHub deposu</a>
       </nav>
     </header>
     <main id="top">
@@ -45,6 +64,44 @@
         <div class="section-head"><div><h2>Aylık getiri korelasyonu</h2><p>Kapanış fiyatı seviyeleri yerine, ay bazında yüzde değişimleri karşılaştırır. Değer +1'e yaklaştıkça aynı yönde; −1'e yaklaştıkça ters yönde hareket görülür.</p></div></div>
         <div class="matrix-wrap" id="correlationTable"><p class="loading">Korelasyon matrisi hazırlanıyor…</p></div>
       </section>
+      <section class="section pilot-card" id="tahmin-karti" aria-labelledby="pilot-baslik">
+        <div class="section-head"><div>
+          <h2 id="pilot-baslik">Apple için bir sonraki kapanış tahmini</h2>
+          <p>AAPL üzerinde tarihsel deneme. Tüm tutarlar ABD doları cinsinden düzeltilmiş kapanış fiyatıdır.</p>
+        </div></div>
+        <dl class="pilot-dates">
+          <div><dt>Tahmin anı</dt><dd><time datetime="2022-12-23">23 Aralık 2022</time>, seans kapanışı</dd></div>
+          <div><dt>Hedef seans</dt><dd><time datetime="2022-12-27">27 Aralık 2022</time>, seans kapanışı</dd></div>
+        </dl>
+        <dl class="pilot-prices">
+          <div><dt>Ridge tahmini</dt><dd>131,88 $</dd></div>
+          <div><dt>ARIMA tahmini</dt><dd>131,89 $</dd></div>
+          <div><dt>Son kapanışı tekrarlayan tahmin</dt><dd>131,86 $</dd></div>
+          <div><dt>Gerçekleşen kapanış</dt><dd>130,03 $</dd></div>
+        </dl>
+        <p class="pilot-note">Bu seansta Ridge gerçekleşen fiyatı 1,85 $, ARIMA 1,86 $ ve son kapanışı tekrarlayan yöntem 1,83 $ aştı.</p>
+        <details class="pilot-method">
+          <summary>Tahmin nasıl hesaplandı?</summary>
+          <p>Ridge, 23 Aralık kapanışında bilinen 1, 5 ve 20 seanslık getirileri, son 20 seansın oynaklığını ve göreli hacmi kullanarak sonraki seansın getirisini tahmin etti. ARIMA(5,1,0), geçmiş fiyatlardan bir seans ilerisi için tahmin üretti. Basit yöntem son kapanışı aynen taşıdı. Üç tahmini de 27 Aralık kapanışıyla karşılaştırdık.</p>
+        </details>
+      </section>
+      <section class="section" id="aapl-2026" aria-labelledby="aapl-final-baslik">
+        <div class="section-head"><div>
+          <h2 id="aapl-final-baslik">AAPL model seçimi ve 2026 final testi</h2>
+          <p>Başarı ölçüsü, düzeltilmiş kapanış tahmininin ortalama mutlak hatasıdır (MAE). Daha düşük değer daha küçük hata anlamına gelir.</p>
+        </div></div>
+        <table class="data-table">
+          <caption style="text-align:left;font-weight:650;padding-bottom:6px">2023–2025 doğrulaması, 752 seans</caption>
+          <thead><tr><th scope="col">Yöntem</th><th scope="col">MAE (USD)</th></tr></thead>
+          <tbody>
+            <tr><td>Son kapanışı tekrarlayan yöntem</td><td>2,1977</td></tr>
+            <tr><td>Ridge</td><td>2,2037</td></tr>
+            <tr><td>ARIMA</td><td>2,2192</td></tr>
+          </tbody>
+        </table>
+        <p class="pilot-note"><strong>2026 final testinde ortalama hata 3,5399 $.</strong> Doğrulamada en düşük hatayı veren son kapanış yöntemini seçtik. Bu yöntemi 2 Ocak–7 Aralık 2026 arasındaki 234 seansta değerlendirdik.</p>
+        <p class="hint">Veri kesiti <time datetime="2026-12-08T23:39:00+03:00">8 Aralık 2026, 23.39 TSİ</time>. Test yalnızca kapanışı kesinleşmiş seansları içerir.</p>
+      </section>
       <section class="section" id="api">
         <div class="section-head"><div><h2>Model API</h2><p>API varsayılan olarak bilgisayarınızda çalışır. Herkese açık sayfada kullanmak için önce API'yi başlatın ve adresi girin.</p></div><div class="field api-base"><label for="apiBase">API adresi</label><input id="apiBase" value="http://127.0.0.1:8000" inputmode="url" autocomplete="url" aria-label="FastAPI temel adresi"></div><button class="button secondary" id="connectApi" type="button">Bağlantıyı denetle</button></div>
         <div class="hint" style="display:flex;align-items:center;gap:8px"><span class="dot" id="apiDot"></span><span id="apiStatusText">API henüz denetlenmedi</span></div>
@@ -61,6 +118,12 @@
           <div class="api-box"><h3>ARIMA fiyat tahmini</h3><p class="hint">GET /forecast/{symbol} · İş günü ufkunda tahmin ve %95 aralık.</p>
             <form id="forecastForm"><div class="form-grid"><div class="field"><label for="forecastSymbol">Şirket</label><select id="forecastSymbol"></select></div><div class="field"><label for="forecastDays">İş günü (1–60)</label><input id="forecastDays" type="number" min="1" max="60" value="10"></div></div><div class="actions"><button class="button" type="submit">Tahmini getir</button></div></form><div class="result" id="forecastResult" aria-live="polite"></div>
           </div>
+        </div>
+        <div class="api-box">
+          <h3>AAPL gün içi piyasa fiyatı</h3>
+          <p class="hint">API adresindeki sunucudan son fiyatı ve piyasa zamanını sorgulayın. Veri erişimi sunucunun sağlayıcı aboneliğine bağlıdır.</p>
+          <div class="actions" style="margin-top:12px"><button type="button" id="quoteButton" class="button secondary">AAPL fiyatını sorgula</button></div>
+          <div class="result" id="quoteResult" role="status" aria-live="polite"></div>
         </div>
         <p class="hint" style="margin-top:18px">Yorum: API eğitim projesi içindir, yatırım tavsiyesi değildir. Makro modelin test R² değeri negatiftir; ARIMA, basit “yarın = bugün” tahmininden belirgin biçimde üstün çıkmamıştır.</p>
       </section>
@@ -175,6 +238,34 @@
   function setResult(id,text,kind){const el=$(id);el.textContent=text;el.className='result '+(kind||'')}
   async function request(url,options){const r=await fetch(url,options),body=await r.json().catch(()=>({}));if(!r.ok)throw new Error(body.hata||`HTTP ${r.status}`);return body}
   async function connect(){const base=apiBase();$('apiStatusText').textContent='API bağlantısı denetleniyor…';$('apiDot').className='dot';$('docsLink').href=base+'/docs';try{const h=await request(base+'/health');$('apiDot').className='dot ready';$('apiStatusText').textContent=`API bağlı · durum: ${h.durum} · model ${h.model_yuklu?'yüklü':'yüklenmemiş'}`}catch(e){$('apiDot').className='dot error';$('apiStatusText').textContent='API’ye ulaşılamadı. Yerel sunucuyu başlatın; uzak site kullanımı için API CORS ayarını ve adresini kontrol edin.'}}
+  $('quoteButton').addEventListener('click', async () => {
+    const button = $('quoteButton');
+    button.disabled = true;
+    setResult('quoteResult', 'AAPL fiyatı sorgulanıyor…');
+    try {
+      const quote = await request(apiBase() + '/quote/AAPL');
+      const time = new Date(quote.market_time);
+      if (quote.symbol !== 'AAPL' || !Number.isFinite(quote.price) || quote.price <= 0 ||
+          typeof quote.market_time !== 'string' || !Number.isFinite(time.getTime()) ||
+          !quote.source) {
+        throw new Error('Sağlayıcı eksik fiyat veya zaman bilgisi döndürdü.');
+      }
+      const labels = new Map([['realtime', 'Gerçek zamanlı erişim'], ['delayed', 'Gecikmeli erişim']]);
+      const access = labels.get(quote.entitlement) || 'Gecikme bilgisi belirtilmedi';
+      const marketTime = time.toLocaleString('tr-TR', {
+        timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'medium'
+      });
+      setResult('quoteResult', [
+        quote.symbol + ' · ' + money(quote.price),
+        'Piyasa zamanı: ' + marketTime + ' (New York)',
+        'Kaynak: ' + quote.source + ' · ' + access
+      ].join('\n'), 'ok');
+    } catch (err) {
+      setResult('quoteResult', 'Fiyat alınamadı: ' + err.message, 'error');
+    } finally {
+      button.disabled = false;
+    }
+  });
   $('period').addEventListener('change',renderCharts);$('connectApi').addEventListener('click',connect);
   $('macroForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),body=Object.fromEntries([...f.entries()].map(([k,v])=>[k,Number(v)]));setResult('macroResult','Tahmin alınıyor…');try{const r=await request(apiBase()+'/predict/macro',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});setResult('macroResult',`Tahmini kapanış fiyatı: ${money(r.tahmin_kapanis_fiyati)}\n${(r.uyarilar||[]).join('\n')}`,'ok')}catch(err){setResult('macroResult',`Tahmin alınamadı: ${err.message}`,'error')}});
   $('forecastForm').addEventListener('submit',async e=>{e.preventDefault();const sym=$('forecastSymbol').value,days=Math.max(1,Math.min(60,Number($('forecastDays').value)||10));setResult('forecastResult','Tahmin hazırlanıyor…');try{const r=await request(`${apiBase()}/forecast/${encodeURIComponent(sym)}?days=${days}`);const lines=(r.tahminler||[]).slice(0,12).map(x=>`${x.tarih}  ·  ${money(x.tahmin)}  ·  %95: ${money(x.alt_95)} – ${money(x.ust_95)}`);setResult('forecastResult',`${r.sembol} · ${r.model} · son veri ${r.son_gercek_tarih}\n${lines.join('\n')}\n${r.not||''}`,'ok')}catch(err){setResult('forecastResult',`Tahmin alınamadı: ${err.message}`,'error')}});

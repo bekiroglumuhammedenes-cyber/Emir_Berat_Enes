@@ -9,6 +9,29 @@ Eğitilen modelleri yerelde HTTP servisi olarak sunan küçük bir FastAPI uygul
 > **Uyarı:** Eğitim ödevi içindir, yatırım tavsiyesi değildir. Makro modelin test R² değeri −0,174 (baseline −0,88), yani test döneminde fiyatları açıklayamıyor. ARIMA tahmini de "yarın = bugün" tahmininden belirgin üstün değil.
 
 ## Kurulum ve çalıştırma
+
+### Apple pilot modeli ve isteğe bağlı gün içi veri
+
+`POST /predict/aapl/next-session` son 21 tamamlanmış AAPL seansının artan tarih sırasında düzeltilmiş kapanış ve hacim dizilerini alır. Aynı seansları içeren iki dizi gönderilir. Servis beş girdiyi hesaplar ve 2020 öncesinde eğitilmiş Ridge katsayılarını uygular. Pilotun API örneğinde basit tahmin 131,860001 USD, Ridge tahmini 131,883057 USD'dir. Bu uç doğrulamada seçilen son-kapanış kuralından ayrı olarak eğitilmiş modeli gösterir.
+
+Proje kökünden, yerel sunucu çalışırken gerçek örneği gönderin:
+
+```python
+import json
+from pathlib import Path
+import requests
+
+ornek = json.loads(Path("analysis/aapl/pilot/api_example.json").read_text(encoding="utf-8"))
+yanit = requests.post("http://127.0.0.1:8000/predict/aapl/next-session", json=ornek["input"], timeout=10)
+yanit.raise_for_status()
+print(yanit.json())
+```
+
+Geçersiz dizi uzunluğu ve fiyat girdileri HTTP 422 döndürür. Ağırlık dosyası eksikse HTTP 503 alınır. `api` dizininde `python -m pip install httpx` ve `python -m unittest -v test_apple` ile sözleşme testlerini çalıştırabilirsiniz.
+
+`GET /quote/AAPL` isteğe bağlı Alpha Vantage bağlantısıdır. Erişim hakkı olan hesap için sunucuda `ALPHAVANTAGE_API_KEY` ve `ALPHAVANTAGE_ENTITLEMENT` (realtime veya delayed) tanımlanır. Normal seansın son bir dakikalık fiyatı, kaynağı, zaman damgası ve veri türü döner. Kota veya eksik erişim HTTP 503, bağlantı sorunu HTTP 502 üretir. Piyasa kapalıyken en son yayımlanan çubuğun saati gösterilir. [Sağlayıcı belgeleri](https://www.alphavantage.co/documentation/#intraday)
+
+### Yerel sunucu
 Python 3.10+ gerekir. `api` klasöründe:
 
 ```bash
