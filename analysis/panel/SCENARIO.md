@@ -24,29 +24,6 @@ Geçmişte bandın kapsaması %76,2 oldu. Medyan senaryo üç yıldan ikisinde r
 
 ## Yeniden üretme
 
-### 2030 tablosu ve dört yıllık ufuk
-
-[Üç vadeli tabloda](scenarios_to_2030.csv) başlangıç 8 Aralık 2026, hedefler 8 Mart 2027, 8 Aralık 2027 ve 31 Aralık 2030'dur. Aynı dondurulmuş veri kesitiyle bu dosya ve [dört yıllık geçmiş kontrol](four_year_backcheck.csv) tek komutla yeniden üretilebilir:
-
-```sh
-python scripts/panel_long_horizon.py --prices YEREL_KESIT/daily_panel.csv --summary analysis/panel/summary.json --out analysis/panel
-```
-
-Her tarihsel başlangıç, 8 Aralık veya öncesindeki son seanstır; hedef dört takvim yılı sonraki aralık ayının son seansıdır. Simülatöre geçmişteki başlangıçtan sonrasına ait fiyatlar verilmez. Referans, o başlangıçtaki fiyatı hedef seansa taşır. 2017 ilk ortak başlangıçtır: önceki aralıkta META'nın beş tam yıllık geçmişi yoktur. Aralık 2022'de başlayan pencerenin hedefi, veri kesitinden sonraki 2026 yıl sonudur; bu pencere değerlendirmeye alınmamıştır.
-
-| Başlangıç → hedef yıl sonu | Bant içinde | Medyan senaryo MAPE | Sabit fiyat MAPE |
-|---|---:|---:|---:|
-| 2017 → 2021 | 12 / 14 | %49,79 | %59,35 |
-| 2018 → 2022 | 6 / 14 | %101,16 | %38,06 |
-| 2019 → 2023 | 11 / 14 | %55,20 | %48,71 |
-| 2020 → 2024 | 9 / 14 | %102,50 | %52,81 |
-| 2021 → 2025 | 6 / 14 | %213,73 | %43,32 |
-| Birleşik | 44 / 70 | %104,48 | %48,45 |
-
-%10–90 bandı olguların %62,86'sını kapsadı. Simülasyon medyanı dört yıllık geçmiş kontrolde sabit fiyat referansına göre daha yüksek ortalama mutlak yüzde hata verdi. Örneğin 2021'de başlayan TSLA senaryosunun hedef fiyatına göre mutlak yüzde hatası %1.054,01 oldu. Mutlak yüzde hata, özellikle tahmin gerçekleşenin çok üzerinde kaldığında %100'ü aşabilir. Başlangıçlar yıllık, her değerlendirme ufku yaklaşık dört yıllıktır: pencereler birbiriyle örtüşür. Aynı takvimdeki 14 şirket de ortak piyasa etkileri taşır. Dolayısıyla 70 gözlem, 70 bağımsız deney değildir. Bu küçük geçmiş kontrol 2030 senaryolarının istatistiksel kesinlik göstergesi olarak yorumlanamaz. [Dönem özetleri](four_year_summary.json)
-
-### Aylık 2027 senaryoları
-
 Proje kökünde günlük deneyin oluşturduğu `summary.json` ve `metrics.csv` ile **aynı dondurulmuş girdi dosyasını** kullanın. SHA-256 uyuşmazlığında betik durur. Deney kesiti 2026 içindedir. Bu kesitten sonraki veriler kullanılırsa o çalışma için ayrı tarihli bir sürüm üretin.
 
 ```sh
