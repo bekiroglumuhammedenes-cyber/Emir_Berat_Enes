@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>14 şirketin model sonuçları ve 2027 senaryosu</title>
+  <title>14 şirket: 2026 model testi ve 2030 fiyat senaryoları</title>
   <style>
     :root { color-scheme: light; --ink:#212b36; --muted:#515e6b; --accent:#912033; --warm:#fbf1ed; --line:#d9dfe1; }
     * { box-sizing:border-box; }
@@ -40,6 +40,8 @@
     .note { max-width:84ch; color:var(--muted); }
     summary { cursor:pointer; font-weight:600; padding:8px 0; }
     .updated { font-variant-numeric:tabular-nums; }
+    .horizons { min-width:850px; }
+    .investment-note { margin:10px 0 0; text-align:right; color:#a34a00; font-size:13px; font-weight:700; }
     [hidden] { display:none !important; }
     footer { padding:10px 0 28px; font-size:14px; }
     @media(max-width:600px) { main,header div{padding:0 12px}section{padding:15px}th,td{padding:7px 6px}.scroller{padding-bottom:6px} }
@@ -48,19 +50,32 @@
 <body>
 <header><div><a href="index.html">Big Tech Hisse Analizi ana sayfası</a></div></header>
 <main>
-  <h1>14 şirketin model sonuçları ve 2027 senaryosu</h1>
-  <p class="intro">Bir sonraki seansın kapanış tahminlerini 2026’da gerçekleşen fiyatlarla karşılaştırın. Ardından bir şirket seçerek geçmiş getirilere dayanan aylık fiyat senaryosunu inceleyin.</p>
+  <h1>14 şirket: 2026 model testi ve 2030 fiyat senaryoları</h1>
+  <p class="intro">2026’da puanlanan bir sonraki seans tahminlerini, 3 ay, 1 yıl ve 2030 sonu için üretilen senaryo medyanlarıyla birlikte inceleyin. Senaryo tablosundaki aralıklar belirsizliği gösterir; uzun vade başarısı ayrıca geçmiş dönemle sınanmıştır.</p>
   <p id="status" role="status">Sonuçlar yükleniyor…</p>
   <noscript>Tablo ve grafik için JavaScript gerekir. <a href="analysis/panel/dashboard.json">Veri dosyasını açın.</a></noscript>
   <div id="content" hidden>
     <section aria-labelledby="test-heading">
       <h2 id="test-heading">2026 günlük kapanış testi</h2>
+      <p>Birincil ölçüt ortalama mutlak hata (MAE), ikincil ölçüt ±%1 fiyat isabetidir. İki yöntemi aynı şirket ve seanslarda karşılaştırdık.</p>
+      <div class="scroller"><table><caption>2 Ocak–8 Aralık 2026 · Tüm şirketler</caption><thead><tr><th scope="col">Tahmin kuralı</th><th scope="col">MAE (USD)</th><th scope="col">MAPE (%)</th><th scope="col">İsabet / tahmin</th><th scope="col">±%1 içinde (%)</th></tr></thead><tbody id="panel-total"></tbody></table></div>
       <p class="note">Her şirket için yöntem seçimi 2023–2025 doğrulamasına dayanır. MAE, 2026 testinde kapanış ile tahmin arasındaki ortalama mutlak farktır. MAPE aynı farkı gerçekleşen fiyata göre yüzde olarak ölçer. Son sütun, gerçekleşen kapanışın ±%1 aralığında kalan tahminlerin yüzdesidir.</p>
       <div class="scroller" tabindex="0" role="region" aria-label="Şirket karşılaştırma tablosu">
         <table class="companies"><thead><tr>
           <th scope="col">Sembol</th><th scope="col">Seçilen yöntem</th><th scope="col">Doğrulama seansı</th><th scope="col">Test seansı</th><th scope="col">MAE (USD)</th><th scope="col">MAPE (%)</th><th scope="col">±%1 içinde (%)</th>
         </tr></thead><tbody id="companies"></tbody></table>
       </div>
+    </section>
+    <section aria-labelledby="horizon-heading">
+      <h2 id="horizon-heading">3 ay, 1 yıl ve 2030 fiyat senaryoları</h2>
+      <p class="note">Başlangıç 8 Aralık 2026 kapanışıdır. Tutarlar düzeltilmiş ABD dolarıdır. 3 ay ve 1 yıl sütunları sırasıyla 8 Mart 2027 ve 8 Aralık 2027 medyanlarını; son iki sütun 31 Aralık 2030 medyanını ve 10.–90. yüzdelik aralığını gösterir.</p>
+      <div class="scroller" tabindex="0" role="region" aria-label="14 şirket için üç vadeli fiyat senaryosu">
+        <table class="horizons"><caption>8 Aralık 2026 veri kesiti · 10.000 simülasyon yolu</caption><thead><tr>
+          <th scope="col">Şirket</th><th scope="col">Başlangıç kapanışı ($)</th><th scope="col">3 ay medyanı ($)</th><th scope="col">1 yıl medyanı ($)</th><th scope="col">2030 sonu medyanı ($)</th><th scope="col">2030 aralığı · P10–P90 ($)</th>
+        </tr></thead><tbody id="horizons"></tbody></table>
+      </div>
+      <p class="note"><strong>Uzun vade sınırı:</strong> Son beş yılın getirileri 20 seanslık bloklarla yeniden örneklendi; modele ayrıca yapay zekâ büyüme primi veya yeni pandemi şoku eklenmedi. Dört yıllık geçmiş kontrolde 70 şirket-yılın 44’ü (%62,86) aralıkta kaldı; medyan senaryonun MAPE’si %104,48, sabit fiyat referansının MAPE’si %48,45 oldu. Dört yıllık sonuçlar, 2030 senaryosunun kesinlik göstergesi değildir.</p>
+      <p class="investment-note">Yatırım tavsiyesi değildir.</p>
     </section>
     <section aria-labelledby="scenario-heading">
       <h2 id="scenario-heading">2027 ay sonu fiyat senaryosu</h2>
@@ -70,14 +85,14 @@
       <figure>
         <div class="legend"><span class="middle">Medyan</span><span class="band">10. ile 90. yüzdelik arası</span></div>
         <svg id="scenario-chart" viewBox="0 0 760 276" role="img" aria-labelledby="chart-title chart-description"></svg>
-        <figcaption>Tutarlar düzeltilmiş ABD dolarıdır. Renkli bant simülasyon yollarının orta %80’ini gösterir. 2027 sonuçları henüz gözlenmedi. Bu gelecek senaryosu günlük modelden bağımsızdır. Yöntem, 2023–2025 yıl sonlarına geriye dönük uygulandığında 42 şirket-yılın 32’sinde (%76,2) gerçekleşen fiyat bantta kaldı. Yıl sonu medyan senaryosunun ortalama mutlak yüzde hatası %30,76 oldu.</figcaption>
+        <figcaption>Tutarlar düzeltilmiş ABD dolarıdır. Renkli bant simülasyon yollarının orta %80’ini gösterir. 2027 sonuçları henüz gözlenmedi. Bu gelecek senaryosu günlük modelden bağımsızdır. Yöntem, 2023–2025 yıl sonlarına geriye dönük uygulandığında 42 şirket-yılın 32’sinde (%76,2) gerçekleşen fiyat bantta kaldı; medyan senaryonun MAPE’si %30,76 oldu.</figcaption>
       </figure>
       <details><summary>Ay sonu değerlerini tablo olarak gör</summary>
         <div class="scroller"><table><thead><tr><th scope="col">Ay sonu seansı</th><th scope="col">10. yüzdelik ($)</th><th scope="col">Medyan ($)</th><th scope="col">90. yüzdelik ($)</th></tr></thead><tbody id="months"></tbody></table></div>
       </details>
     </section>
   </div>
-  <footer><a href="analysis/panel/SCENARIO.md">Senaryo yöntemi ve geçmiş dönem kontrolü</a> · <a href="analysis/panel/forecast_2027.csv">2027 senaryo tablosunu indir (CSV)</a> · <a href="analysis/panel/metrics.csv">Günlük karşılaştırmayı indir (CSV)</a> · <a href="analysis/panel/dashboard.json">Tüm sonuçları aç (JSON)</a></footer>
+  <footer><a href="analysis/panel/SCENARIO.md">Senaryo yöntemi ve geçmiş dönem kontrolü</a> · <a href="analysis/panel/forecast_2027.csv">2027 aylık senaryo tablosu (CSV)</a> · <a href="analysis/panel/scenarios_to_2030.csv">3 ay, 1 yıl ve 2030 senaryoları (CSV)</a> · <a href="analysis/panel/four_year_summary.json">Dört yıllık kontrol (JSON)</a> · <a href="analysis/panel/metrics.csv">Günlük karşılaştırma (CSV)</a> · <a href="analysis/panel/dashboard.json">Tüm günlük sonuçlar (JSON)</a></footer>
 </main>
 <script>
 (() => {
@@ -98,6 +113,28 @@
       tr.append(cell);
     });
     return tr;
+  }
+  const companyNames = {AAPL:'Apple',ADBE:'Adobe',AMZN:'Amazon',CRM:'Salesforce',CSCO:'Cisco',GOOGL:'Alphabet',IBM:'IBM',INTC:'Intel',META:'Meta',MSFT:'Microsoft',NFLX:'Netflix',NVDA:'NVIDIA',ORCL:'Oracle',TSLA:'Tesla'};
+  const horizonTargets = ['2027-03-08','2027-12-08','2030-12-31'];
+  function renderHorizons(csv, companies) {
+    const lines = csv.trim().split(/\r?\n/);
+    const header = lines.shift().split(',');
+    const required = ['symbol','origin','target','anchor','low','median','high'];
+    if (!required.every(key => header.includes(key))) throw new Error('2030 senaryo CSV alanları eksik.');
+    const records = lines.map(line => {
+      const fields = line.split(','), item = Object.fromEntries(header.map((key,i)=>[key,fields[i]]));
+      return {symbol:item.symbol,origin:item.origin,target:item.target,anchor:Number(item.anchor),low:Number(item.low),median:Number(item.median),high:Number(item.high)};
+    });
+    const symbols = companies.map(c=>c.symbol).sort();
+    if (records.length !== symbols.length * horizonTargets.length || records.some(r => r.origin !== '2026-12-08' || ![r.anchor,r.low,r.median,r.high].every(Number.isFinite) || r.low > r.median || r.median > r.high)) throw new Error('2030 senaryo verisi eksik veya geçersiz.');
+    const grouped = new Map();
+    records.forEach(r => { if (!grouped.has(r.symbol)) grouped.set(r.symbol,new Map()); grouped.get(r.symbol).set(r.target,r); });
+    if (grouped.size !== symbols.length || symbols.some(symbol => !grouped.has(symbol) || horizonTargets.some(target=>!grouped.get(symbol).has(target)))) throw new Error('2030 senaryo tarihleri veya şirketleri eksik.');
+    byId('horizons').replaceChildren(...symbols.map(symbol => {
+      const group=grouped.get(symbol), short=group.get(horizonTargets[0]), year=group.get(horizonTargets[1]), long=group.get(horizonTargets[2]);
+      if (new Set([short.anchor,year.anchor,long.anchor]).size !== 1) throw new Error(symbol+' başlangıç fiyatları uyuşmuyor.');
+      return row([`${companyNames[symbol]||symbol} (${symbol})`,prices(short.anchor),prices(short.median),prices(year.median),prices(long.median),`${prices(long.low)} – ${prices(long.high)}`]);
+    }));
   }
   function draw(symbol, months) {
     const svg = byId('scenario-chart');
@@ -136,16 +173,24 @@
     const response=await fetch('analysis/panel/dashboard.json');
     if(!response.ok) throw new Error('HTTP '+response.status);
     const {as_of,companies}=await response.json();
+    const horizonResponse=await fetch('analysis/panel/scenarios_to_2030.csv');
+    if(!horizonResponse.ok) throw new Error('Üç vadeli senaryo verisi alınamadı.');
+    const horizonCsv=await horizonResponse.text();
+    const summaryResponse=await fetch('analysis/panel/summary.json');
+    if(!summaryResponse.ok) throw new Error('Karşılaştırma özeti alınamadı.');
+    const {panel}=await summaryResponse.json();
+    byId('panel-total').replaceChildren(...[[panel.selected,'Şirket başına seçilen yöntem'],[panel.naive,'Son kapanış']].map(([m,label])=>row([label,m.mae_usd.toLocaleString('tr-TR',{minimumFractionDigits:4,maximumFractionDigits:4}),prices(m.mape_pct),m.within_1pct_count.toLocaleString('tr-TR')+' / '+m.sessions.toLocaleString('tr-TR'),prices(m.within_1pct_rate_pct)])));
     if(!Array.isArray(companies) || !companies.length) throw new Error('Şirket sonuçları eksik.');
     const ordered=[...companies].sort((a,b)=>a.symbol.localeCompare(b.symbol));
     const select=byId('symbol');
     const valid = c => Number.isFinite(c.scenario?.anchor) && c.scenario.months?.length===12 && c.scenario.months.every(m=>[m.low,m.median,m.high].every(Number.isFinite) && m.low<=m.median && m.median<=m.high);
     if(!ordered.every(c=>valid(c) && [c.validation_n,c.test_n,c.mae,c.mape,c.hit_pct].every(Number.isFinite))) throw new Error('Veri dosyasındaki ölçümler eksik.');
     byId('companies').replaceChildren(...ordered.map(c=>row([c.symbol,models[c.selected]??c.selected,c.validation_n,c.test_n,prices(c.mae),prices(c.mape),prices(c.hit_pct)])));
+    renderHorizons(horizonCsv,ordered);
     ordered.forEach(c=>select.add(new Option(c.symbol,c.symbol)));
     select.addEventListener('change',()=>showCompany(ordered.find(c=>c.symbol===select.value)));
     showCompany(ordered[0]);
-    byId('status').textContent='Veri kesiti: '+as_of+' · '+ordered.length+' şirket';
+    byId('status').textContent='Veri kesiti: '+as_of+' · '+ordered.length+' şirket · Senaryolar, geçmiş getiri simülasyonuna dayanır';
     byId('content').hidden=false;
   }
   load().catch(err=>{byId('status').textContent='Sonuçlar yüklenemedi. '+err.message;});

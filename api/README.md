@@ -75,24 +75,36 @@ Girdi eğitim aralığının dışındaysa yanıta ek uyarı eklenir. Örnek: `c
 | corporate_bond_yield | 0 - 30 |
 
 ### GET /forecast/{symbol}?days=30
-`days` 1 ile 60 arasında (iş günü). Sembol büyük/küçük harf fark etmez. Örnek istek ve gerçek yanıt (`GET /forecast/AAPL?days=5`, ilk 4 gün gösterilmiştir):
-```json
-{
-  "sembol": "AAPL",
-  "model": "ARIMA(5,1,0)",
-  "son_gercek_tarih": "2022-12-29",
-  "tahminler": [
-    {"tarih": "2022-12-30", "tahmin": 129.41, "alt_95": 126.66, "ust_95": 132.16},
-    {"tarih": "2023-01-02", "tahmin": 129.42, "alt_95": 125.65, "ust_95": 133.2},
-    {"tarih": "2023-01-03", "tahmin": 129.23, "alt_95": 124.68, "ust_95": 133.77},
-    {"tarih": "2023-01-04", "tahmin": 129.03, "alt_95": 123.87, "ust_95": 134.19}
-  ]
-}
+`days` 1 ile 60 arasındadır. Sembol büyük/küçük harf fark etmez. Hedef günler sembolün borsasına göre NYSE veya Nasdaq işlem takviminden seçilir; hafta sonları ve planlı tatiller atlanır. Örnek istek: `GET /forecast/AAPL?days=5`.
+
+Bu uç nokta depodaki tarihsel CSV üzerinde ARIMA(5,1,0) eğitir. Dolayısıyla tahmin başlangıcı CSV içindeki son gözlem tarihidir; veri dosyası yenilenmedikçe çıktı güncel piyasa tahmini değildir. Yanıttaki `son_gercek_tarih` bu başlangıcı gösterir. Tahmin aralıkları modelin %95 güven aralıklarıdır ve yatırım başarısı garantilemez.
+
+### GET /ledger?limit=100
+Yerel SQLite kayıt defterindeki tahminleri ve hedef seans kapandıktan sonra kesinleşen sonuçları döndürür. `limit` 1–1000 arasındadır. Hiç kayıt yoksa boş liste döner. Uç nokta kayıt oluşturmaz; kayıt ve sonuçlandırma yerel komutlarla yapılır.
+
+14 şirketlik tahmin modellerini sabit veri kesitinden üretmek için proje kökünde:
+
+```bash
+python scripts/freeze_panel_models.py --prices /path/to/daily_panel.csv
 ```
-Yanıtın sonunda bir `not` alanı da bulunur. Tahmin tarihleri borsa tatillerini dikkate almaz.
+
+Her yeni seans kapanışından sonra, veri sağlayıcısından alınmış ve denetim raporu bulunan yeni kesitle tahmin kaydı oluşturun:
+
+```bash
+python api/ledger.py record --snapshot /path/to/verified-snapshot
+```
+
+Hedef seans kapandıktan ve gerçekleşen fiyat yeni kesitte yer aldıktan sonra sonucu ekleyin:
+
+```bash
+python api/ledger.py settle --snapshot /path/to/verified-snapshot
+```
+
+Tahmin ve sonuç kayıtları SQLite dosyasında değiştirilemez; varsayılan yer `~/.big-tech-analysis/forecasts.sqlite3` konumudur. Başka konum için `FORECAST_LEDGER_DB` ortam değişkenini kullanın. Gerçekleşen fiyat sağlayıcının düzeltilmiş fiyat ölçeğine göre tahmin anındaki ölçeğe taşınır. Bu defter yalnız tahmin kaydedildikten sonraki dönemleri puanlar; eski tarihli tahminleri geriye dönük eklemeyi reddeder.
 
 ### Diğerleri
 - `GET /symbols`: 14 sembolün listesi
+- `GET /ledger`: kaydedilmiş ileri tahminler ve gerçekleşen sonuçlar
 - `GET /model-info`: özellikler, eğitim aralığı, veri bilgisi, test metrikleri
 - `GET /health`: `{"durum": "ok", "model_yuklu": true}`
 
@@ -109,5 +121,6 @@ Tüm hatalar `{"hata": ...}` biçiminde döner.
 - Makro model, notebook'taki tarihe göre bölmeyle (2020-01-01 öncesi eğitim) aynıdır. Test metrikleri `model-info` içinde görülebilir.
 - Makro veri aylıktır ve ilgili ayın her gününe bağlanmıştır.
 - Test dönemindeki makro değerler (ör. 2022 enflasyonu) eğitim aralığının dışındadır. API bu durumda uyarı verir.
-- ARIMA, veri değiştirilmeden sayısal indeksle eğitilir. Tahmin tarihleri borsa tatillerini dikkate almaz.
+- ARIMA, veri değiştirilmeden sayısal indeksle eğitilir. Tahmin hedefleri sembolün borsa takvimindeki planlı seanslardır; tarihsel CSV yenilenmediği sürece sonuçlar güncel fiyat tahmini değildir.
 - ARIMA modeli ilk istekte eğitilir (birkaç saniye), sonra önbellekten gelir.
+- API tahmin defteri yerel SQLite kullanır; tahmin/sonuç kayıtları kaynak kesit ve model özeti SHA-256 değerlerini taşır.

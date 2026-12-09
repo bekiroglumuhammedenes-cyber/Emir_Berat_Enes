@@ -22,6 +22,8 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from market_calendar import next_sessions
+from ledger import recent
 
 HERE = Path(__file__).resolve().parent
 MODEL_YOLU = HERE / "model.joblib"
@@ -204,6 +206,11 @@ def symbols():
     return {"semboller": sorted(fiyatlar()["stock_symbol"].unique().tolist())}
 
 
+@app.get("/ledger", summary="Önceden kaydedilmiş tahminler ve kesinleşen gerçekleşmeler")
+def recorded_forecasts(limit: int = Query(100, ge=1, le=1000)):
+    return {"records": recent(limit)}
+
+
 @app.get("/model-info", summary="Makro modelin bilgisi ve test metrikleri")
 def model_info():
     p = model_hazir()
@@ -237,11 +244,11 @@ def forecast(symbol: str, days: int = Query(30, ge=1, le=60, description="Kaç i
     fc = fit.get_forecast(steps=days)
     ort = np.asarray(fc.predicted_mean)
     ci = np.asarray(fc.conf_int(alpha=0.05))
-    tarihler = pd.bdate_range(start=son_tarih + pd.offsets.BDay(1), periods=days)
+    tarihler = next_sessions(sembol, son_tarih, days)
     return {
         "sembol": sembol, "model": "ARIMA(5,1,0)", "son_gercek_tarih": str(son_tarih.date()),
         "tahminler": [{"tarih": str(t.date()), "tahmin": round(float(m), 2),
                        "alt_95": round(float(lo), 2), "ust_95": round(float(hi), 2)}
                       for t, m, (lo, hi) in zip(tarihler, ort, ci)],
-        "not": "Tahmin tarihleri iş günlerine göredir, borsa tatilleri dikkate alınmaz. " + UYARI,
+        "not": "Hedef tarihler ilgili ABD borsasının planlı işlem seanslarıdır. " + UYARI,
     }

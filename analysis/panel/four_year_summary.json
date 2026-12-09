@@ -1,0 +1,51 @@
+{
+  "as_of": "2026-12-08",
+  "source_sha256": "c5b193614e5832aba5e7a6de89bd415862de0ce137b9674c27558736a9c9720f",
+  "paths": 10000,
+  "block_sessions": 20,
+  "lookback_years": 5,
+  "overall": {
+    "cases": 70,
+    "inside_band": 44,
+    "coverage_pct": 62.857142857142854,
+    "median_mape_pct": 104.47668453454932,
+    "flat_mape_pct": 48.45144145159439
+  },
+  "by_origin": {
+    "2017-12-08": {
+      "cases": 14,
+      "inside_band": 12,
+      "coverage_pct": 85.71428571428571,
+      "median_mape_pct": 49.79440887066729,
+      "flat_mape_pct": 59.34992084313581
+    },
+    "2018-12-07": {
+      "cases": 14,
+      "inside_band": 6,
+      "coverage_pct": 42.857142857142854,
+      "median_mape_pct": 101.160314677794,
+      "flat_mape_pct": 38.05571502262544
+    },
+    "2019-12-06": {
+      "cases": 14,
+      "inside_band": 11,
+      "coverage_pct": 78.57142857142857,
+      "median_mape_pct": 55.203667414687246,
+      "flat_mape_pct": 48.71497336392941
+    },
+    "2020-12-08": {
+      "cases": 14,
+      "inside_band": 9,
+      "coverage_pct": 64.28571428571429,
+      "median_mape_pct": 102.49924159705824,
+      "flat_mape_pct": 52.812178043639044
+    },
+    "2021-12-08": {
+      "cases": 14,
+      "inside_band": 6,
+      "coverage_pct": 42.857142857142854,
+      "median_mape_pct": 213.72579011253973,
+      "flat_mape_pct": 43.324419984642226
+    }
+  }
+}

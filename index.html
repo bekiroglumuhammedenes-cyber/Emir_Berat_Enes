@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="14 büyük teknoloji şirketinin tarihsel hisse verilerini inceleyen öğrenci projesi.">
+  <meta name="description" content="14 teknoloji şirketinin 2026 günlük model testi ve 2030’a uzanan fiyat senaryoları; veri dönemi ve belirsizlik açıkça belirtilmiştir.">
   <title>Big Tech Hisse Analizi</title>
   <style>
     :root{--ink:#18191f;--muted:#646873;--paper:#f7f7f8;--line:#e4e5e8;--red:#a61e2b;--orange:#ec6134;--green:#167b61;--surface:#fff;--soft-red:#f8e9eb;--soft-green:#e8f4ef;--shadow:0 16px 44px rgba(24,25,31,.08)}
@@ -17,6 +17,12 @@
 .chart-values i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 .tosya-link{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:8px;background:#a61e2b;color:white;font-weight:700;text-decoration:none}.tosya-link:hover,.tosya-link:focus-visible{background:#811622}
 
+    .panel-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .panel-metrics .stat{padding:13px 15px}
+    .panel-metrics .stat strong{font-size:clamp(18px,2.2vw,24px)}
+    .panel-highlight .section-head{align-items:center}
+    @media(max-width:820px){.panel-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:440px){.panel-metrics{grid-template-columns:1fr}}
     #aapl-2026 .data-table :is(td,th) { white-space: normal; }
     .pilot-card { scroll-margin-top: 20px; }
     .pilot-dates, .pilot-prices { display: grid; gap: 16px; margin: 0; }
@@ -47,14 +53,24 @@
     </header>
     <main id="top">
       <section class="hero">
-        <div><div class="eyebrow">Yapay Zeka Uygulamaları · Öğrenci Projesi</div><h1>Big Tech hisse analizi</h1><p>Büyük teknoloji şirketlerinin günlük fiyat verilerini keşfedin. Fiyatları ortak bir başlangıç değerine göre karşılaştırın, aylık getirilerin ilişkisini inceleyin ve yerel API üzerinden tahmin uç noktalarını deneyin.</p><div><a class="tosya-link" href="borsa-tosya/">BORSA TOSYA’yı aç</a></div><p style="margin-top:12px"><a href="panel-14.html">14 şirketin 2026 sonuçları ve 2027 senaryosu</a></p><div class="source-badge"><span class="dot" id="dataDot"></span><span id="dataStatus">Veri dosyası yükleniyor…</span></div></div>
-        <div class="hero-side"><strong id="lastUpdated">—</strong>son veri tarihi</div>
+        <div><div class="eyebrow">Yapay Zeka Uygulamaları · Öğrenci Projesi</div><h1>Big Tech hisse analizi</h1><p>Şirketlerin tarihsel fiyatlarını karşılaştırın ve günlük kapanış modellerini inceleyin. Ana grafik, repodaki Kaggle verisinin 2010–2023 dönemini; ayrı 14 şirketlik ileri test ise 2026-12-08’e kadar denetlenmiş veriyi kullanır.</p><div><a class="tosya-link" href="borsa-tosya/">BORSA TOSYA’yı aç</a></div><p style="margin-top:12px"><a href="panel-14.html">14 şirket · 2026 test · 3 ay, 1 yıl ve 2030 senaryoları</a></p><div class="source-badge"><span class="dot" id="dataDot"></span><span id="dataStatus">Veri dosyası yükleniyor…</span></div></div>
+        <div class="hero-side"><strong id="lastUpdated">—</strong>Kaggle arşiv grafiğinin son tarihi</div>
       </section>
-      <section class="stats" aria-label="Veri kümesi özeti">
+      <section class="section panel-highlight" aria-labelledby="panel-highlight-heading">
+        <div class="section-head"><div><div class="eyebrow">Ayrı ileri test · 8 Aralık 2026 veri kesiti</div><h2 id="panel-highlight-heading">14 şirketlik günlük model değerlendirmesi</h2><p>Seçilen yöntemleri aynı 3.290 şirket-seansında son kapanış referansıyla karşılaştırdık. Sonuç ve 3 ay, 1 yıl, 2030 senaryolarının tamamı ayrı sayfada.</p></div><a class="primary" href="panel-14.html">Sonuçları incele</a></div>
+        <div class="panel-metrics" aria-label="2026 test özeti">
+          <div class="stat"><span>Puanlanan tahmin</span><strong>3.290</strong></div>
+          <div class="stat"><span>Seçilen yöntemler · MAE</span><strong>5,0982 $</strong></div>
+          <div class="stat"><span>Son kapanış · MAE</span><strong>5,0654 $</strong></div>
+          <div class="stat"><span>±%1 fiyat isabeti · seçilen / referans</span><strong>%35,50 / %36,23</strong></div>
+        </div>
+        <p class="hint">2026 testinde son kapanış referansı seçilen yöntem bileşiminden az farkla düşük hata verdi. Bu ölçüm sonucu gizlenmeden raporlandı.</p>
+      </section>
+      <section class="stats" aria-label="Kaggle arşiv veri kümesi özeti">
         <div class="stat"><span>Şirket</span><strong id="companyCount">—</strong></div><div class="stat"><span>Günlük gözlem</span><strong id="rowCount">—</strong></div><div class="stat"><span>Veri dönemi</span><strong id="dateRange">—</strong></div><div class="stat"><span>Gösterge</span><strong>Adj. Close</strong></div>
       </section>
       <section class="section" id="analiz">
-        <div class="section-head"><div><h2>Hisse performansı</h2><p>Her şirketin düzeltilmiş kapanış fiyatı seçilen dönemin başında 100'e endekslenir. Dönemler, tüm şirketlerde veri bulunan 29 Aralık 2022 tarihinde sona erer.</p></div><div class="controls"><div class="field"><label for="period">Dönem</label><select id="period"><option value="1d">Günlük</option><option value="1w">Haftalık</option><option value="1m">Aylık</option><option value="6m">6 aylık</option><option value="1y" selected>1 yıllık</option><option value="3y">3 yıllık</option><option value="5y">5 yıllık</option><option value="7y">7 yıllık</option><option value="10y">10 yıllık</option></select></div></div></div>
+        <div class="section-head"><div><h2>Arşiv verisiyle hisse performansı</h2><p>Bu keşif grafiği repodaki Kaggle kapanış dosyasını kullanır (2010–2022; şirketlerin listelenme tarihleri farklıdır). Tüm seçili şirketlerde ortak son tarih 24 Ocak 2023’tür. Her seri seçilen dönemin başında 100’e endekslenir. 2026’ya uzanan ayrı test için <a href="panel-14.html">14 şirket sonuç sayfasına</a> bakın.</p></div><div class="controls"><div class="field"><label for="period">Dönem</label><select id="period"><option value="1d">Günlük</option><option value="1w">Haftalık</option><option value="1m">Aylık</option><option value="6m">6 aylık</option><option value="1y" selected>1 yıllık</option><option value="3y">3 yıllık</option><option value="5y">5 yıllık</option><option value="7y">7 yıllık</option><option value="10y">10 yıllık</option></select></div></div></div>
         <div class="chips" id="companyChips" aria-label="Grafikte gösterilecek şirketler"></div>
         <div class="chart-wrap"><svg class="chart" id="priceChart" viewBox="0 0 980 340" role="img" aria-label="Seçilen şirketlerin normalize edilmiş hisse performansı grafiği"><text x="20" y="45">Veri yükleniyor…</text></svg></div>
         <div id="chartReadout" class="chart-readout" hidden></div><div class="legend" id="legend"></div>
@@ -115,8 +131,8 @@
               <div class="field"><label for="bond">Kurumsal tahvil getirisi (%)</label><input id="bond" name="corporate_bond_yield" type="number" step="any" min="0" max="30" value="4"></div>
             </div><div class="actions"><button class="button" type="submit">Tahmin et</button><a class="hint" id="docsLink" href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API belgeleri</a></div></form><div class="result" id="macroResult" aria-live="polite"></div>
           </div>
-          <div class="api-box"><h3>ARIMA fiyat tahmini</h3><p class="hint">GET /forecast/{symbol} · İş günü ufkunda tahmin ve %95 aralık.</p>
-            <form id="forecastForm"><div class="form-grid"><div class="field"><label for="forecastSymbol">Şirket</label><select id="forecastSymbol"></select></div><div class="field"><label for="forecastDays">İş günü (1–60)</label><input id="forecastDays" type="number" min="1" max="60" value="10"></div></div><div class="actions"><button class="button" type="submit">Tahmini getir</button></div></form><div class="result" id="forecastResult" aria-live="polite"></div>
+          <div class="api-box"><h3>ARIMA fiyat tahmini</h3><p class="hint">GET /forecast/{symbol} · Borsa işlem seanslarına göre tahmin ve %95 aralık.</p>
+            <form id="forecastForm"><div class="form-grid"><div class="field"><label for="forecastSymbol">Şirket</label><select id="forecastSymbol"></select></div><div class="field"><label for="forecastDays">İşlem seansı (1–60)</label><input id="forecastDays" type="number" min="1" max="60" value="10"></div></div><div class="actions"><button class="button" type="submit">Tahmini getir</button></div></form><div class="result" id="forecastResult" aria-live="polite"></div>
           </div>
         </div>
         <div class="api-box">

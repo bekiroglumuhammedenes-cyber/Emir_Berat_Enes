@@ -2,7 +2,7 @@
 
 Kastamonu Üniversitesi Tosya Meslek Yüksekokulu Robotik ve Yapay Zeka Bölümü, Yapay Zeka Uygulamaları dersi için hazırlanmış öğrenci projesi.
 
-**Etkileşimli arayüz:** [Big Tech Hisse Analizi](https://bekiroglumuhammedenes-cyber.github.io/Emir_Berat_Enes/)  
+**Etkileşimli arayüz:** [Big Tech Hisse Analizi](https://bekiroglumuhammedenes-cyber.github.io/Emir_Berat_Enes/)
 **GitHub deposu:** [bekiroglumuhammedenes-cyber/Emir_Berat_Enes](https://github.com/bekiroglumuhammedenes-cyber/Emir_Berat_Enes)
 
 ![Proje arayüzünü açan QR kod](slides/qr-code.png)
@@ -13,7 +13,9 @@ Kastamonu Üniversitesi Tosya Meslek Yüksekokulu Robotik ve Yapay Zeka Bölüm�
 
 ## Proje içeriği
 
-[14 şirketin test sonuçları ve 2027 senaryoları](https://bekiroglumuhammedenes-cyber.github.io/Emir_Berat_Enes/panel-14.html) sayfasında şirket bazında günlük tahmin hatası ve aylık senaryo aralıkları bulunur. 2 Ocak–8 Aralık 2026 testinde 3.290 günlük tahminin 1.168'i gerçekleşen fiyatın ±%1 aralığındaydı. [Günlük deney](analysis/panel/README.md) ve [2027 senaryosunun yöntem ve geçmiş dönem kontrolü](analysis/panel/SCENARIO.md) ayrı belgelenmiştir.
+İlk Kaggle/Colab deneyi aynı aya ait makro göstergelerle tarihsel kapanış seviyelerini açıklar. Gösterge değerlerinin o gün yayımlanmış olmasını garanti etmez. Günlük ileri tahmin deneyinde hedef, bir sonraki gerçekleşmiş seansın düzeltilmiş kapanışıdır. Şirket bazında yöntem seçimi ortalama mutlak hataya (MAE) dayanır; ±%1 fiyat isabeti ikincil bir ölçümdür.
+
+[14 şirketin 2026 testini ve 3 ay, 1 yıl, 2030 senaryolarını](https://bekiroglumuhammedenes-cyber.github.io/Emir_Berat_Enes/panel-14.html) inceleyebilirsiniz. 2 Ocak–8 Aralık 2026 arasındaki 3.290 tahminde, doğrulamada seçilen yöntemlerin MAE'si 5,0982 USD; son kapanış referansının MAE'si 5,0654 USD oldu. ±%1 fiyat isabetleri sırasıyla %35,50 ve %36,23'tü. Dört yıllık senaryo kontrolü, medyanın sabit fiyat referansından daha fazla yanılabildiğini gösterdi. [Günlük deney](analysis/panel/README.md) ile [2027 ve 2030 senaryolarının yöntemi ve geçmiş kontrolleri](analysis/panel/SCENARIO.md) ayrı belgelenmiştir.
 
 Apple'ın bir sonraki işlem seansını tahmin eden deney için [yöntem ve sonuçlar](analysis/aapl/README.md), [veri denetimi](analysis/aapl/AAPL_VERI_KONTROLU.md) ve [çalıştırılmış pilot notebook](notebooks/aapl_pilot_verified.ipynb) bulunur. Üç yöntemin 752 doğrulama seansındaki en düşük MAE'si son kapanış kuralına aittir. Seçilen kural 2026'daki 234 tamamlanmış test seansında 3,5399 USD ortalama mutlak hata vermiştir.
 
