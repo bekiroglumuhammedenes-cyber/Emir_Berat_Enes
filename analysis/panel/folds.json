@@ -1,0 +1,822 @@
+{
+  "AAPL": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0774,
+        "arima_fit_seconds": 0.2615,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0072,
+        "arima_fit_seconds": 0.2602,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0071,
+        "arima_fit_seconds": 0.2594,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0062,
+        "arima_fit_seconds": 0.3148,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235
+      }
+    }
+  },
+  "ADBE": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0054,
+        "arima_fit_seconds": 0.2267,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0043,
+        "arima_fit_seconds": 0.2844,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0057,
+        "arima_fit_seconds": 0.2936,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0048,
+        "arima_fit_seconds": 0.2919,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235
+      }
+    }
+  },
+  "AMZN": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0077,
+        "arima_fit_seconds": 0.2466,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0067,
+        "arima_fit_seconds": 0.2932,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0066,
+        "arima_fit_seconds": 0.378,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0077,
+        "arima_fit_seconds": 0.3491,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.0094
+      }
+    }
+  },
+  "CRM": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.007,
+        "arima_fit_seconds": 0.2115,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0085,
+        "arima_fit_seconds": 0.3362,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0063,
+        "arima_fit_seconds": 0.3461,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0091,
+        "arima_fit_seconds": 0.3737,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.006
+      }
+    }
+  },
+  "CSCO": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0039,
+        "arima_fit_seconds": 0.2415,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0076,
+        "arima_fit_seconds": 0.2896,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0097,
+        "arima_fit_seconds": 0.4093,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0047,
+        "arima_fit_seconds": 0.3554,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235
+      }
+    }
+  },
+  "GOOGL": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0056,
+        "arima_fit_seconds": 0.2508,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.005,
+        "arima_fit_seconds": 0.2704,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0066,
+        "arima_fit_seconds": 0.4024,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0206,
+        "arima_fit_seconds": 0.3803,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.0108
+      }
+    }
+  },
+  "IBM": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0087,
+        "arima_fit_seconds": 0.225,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0107,
+        "arima_fit_seconds": 0.3146,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0094,
+        "arima_fit_seconds": 0.2869,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0101,
+        "arima_fit_seconds": 0.3303,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235
+      }
+    }
+  },
+  "INTC": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0059,
+        "arima_fit_seconds": 0.2571,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0081,
+        "arima_fit_seconds": 0.2704,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0065,
+        "arima_fit_seconds": 0.3281,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0096,
+        "arima_fit_seconds": 0.3126,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235
+      }
+    }
+  },
+  "META": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 1896,
+        "first_train_target": "2012-06-19",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-30",
+        "test_pairs": 756,
+        "ridge_fit_seconds": 0.0041,
+        "arima_fit_seconds": 0.1427,
+        "arima_train_closes": 1917
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 2652,
+        "first_train_target": "2012-06-19",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0034,
+        "arima_fit_seconds": 0.3198,
+        "arima_train_closes": 2673
+      },
+      "2024-01-01": {
+        "train_pairs": 2902,
+        "first_train_target": "2012-06-19",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0056,
+        "arima_fit_seconds": 0.3953,
+        "arima_train_closes": 2923
+      },
+      "2025-01-01": {
+        "train_pairs": 3154,
+        "first_train_target": "2012-06-19",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0044,
+        "arima_fit_seconds": 0.374,
+        "arima_train_closes": 3175
+      },
+      "2026-01-01": {
+        "train_pairs": 3404,
+        "first_train_target": "2012-06-19",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.01
+      }
+    }
+  },
+  "MSFT": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0072,
+        "arima_fit_seconds": 0.3485,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0106,
+        "arima_fit_seconds": 0.6106,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0088,
+        "arima_fit_seconds": 0.5024,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.01,
+        "arima_fit_seconds": 0.5035,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.0057
+      }
+    }
+  },
+  "NFLX": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.009,
+        "arima_fit_seconds": 0.4997,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0209,
+        "arima_fit_seconds": 0.441,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.01,
+        "arima_fit_seconds": 0.377,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.007,
+        "arima_fit_seconds": 0.4072,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.0081
+      }
+    }
+  },
+  "NVDA": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0088,
+        "arima_fit_seconds": 0.2555,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0105,
+        "arima_fit_seconds": 0.2425,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0044,
+        "arima_fit_seconds": 0.4949,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0133,
+        "arima_fit_seconds": 0.4794,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.0259
+      }
+    }
+  },
+  "ORCL": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2495,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0154,
+        "arima_fit_seconds": 0.3339,
+        "arima_train_closes": 2516
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3251,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0096,
+        "arima_fit_seconds": 0.361,
+        "arima_train_closes": 3272
+      },
+      "2024-01-01": {
+        "train_pairs": 3501,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.0061,
+        "arima_fit_seconds": 0.3464,
+        "arima_train_closes": 3522
+      },
+      "2025-01-01": {
+        "train_pairs": 3753,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0098,
+        "arima_fit_seconds": 0.4084,
+        "arima_train_closes": 3774
+      },
+      "2026-01-01": {
+        "train_pairs": 4003,
+        "first_train_target": "2010-02-03",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235
+      }
+    }
+  },
+  "TSLA": {
+    "pilot": {
+      "2020-01-01": {
+        "train_pairs": 2372,
+        "first_train_target": "2010-07-30",
+        "last_train_target": "2019-12-31",
+        "first_test_target": "2020-01-02",
+        "last_test_target": "2022-12-29",
+        "test_pairs": 755,
+        "ridge_fit_seconds": 0.0065,
+        "arima_fit_seconds": 0.3006,
+        "arima_train_closes": 2393
+      }
+    },
+    "current": {
+      "2023-01-01": {
+        "train_pairs": 3129,
+        "first_train_target": "2010-07-29",
+        "last_train_target": "2022-12-30",
+        "first_test_target": "2023-01-03",
+        "last_test_target": "2023-12-29",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.006,
+        "arima_fit_seconds": 0.2879,
+        "arima_train_closes": 3150
+      },
+      "2024-01-01": {
+        "train_pairs": 3379,
+        "first_train_target": "2010-07-29",
+        "last_train_target": "2023-12-29",
+        "first_test_target": "2024-01-02",
+        "last_test_target": "2024-12-31",
+        "test_pairs": 252,
+        "ridge_fit_seconds": 0.006,
+        "arima_fit_seconds": 0.3689,
+        "arima_train_closes": 3400
+      },
+      "2025-01-01": {
+        "train_pairs": 3631,
+        "first_train_target": "2010-07-29",
+        "last_train_target": "2024-12-31",
+        "first_test_target": "2025-01-02",
+        "last_test_target": "2025-12-31",
+        "test_pairs": 250,
+        "ridge_fit_seconds": 0.0053,
+        "arima_fit_seconds": 0.4128,
+        "arima_train_closes": 3652
+      },
+      "2026-01-01": {
+        "train_pairs": 3881,
+        "first_train_target": "2010-07-29",
+        "last_train_target": "2025-12-31",
+        "first_test_target": "2026-01-02",
+        "last_test_target": "2026-12-08",
+        "test_pairs": 235,
+        "ridge_fit_seconds": 0.0069
+      }
+    }
+  }
+}

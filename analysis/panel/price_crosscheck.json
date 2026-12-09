@@ -1,0 +1,89 @@
+{
+  "retrieved_utc": "2026-12-08T21:11:48.408830+00:00",
+  "observations": [
+    {
+      "symbol": "AAPL",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 8.54e-06,
+      "source": "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "ADBE",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 3.66e-06,
+      "source": "https://api.nasdaq.com/api/quote/ADBE/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "AMZN",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 5.49e-06,
+      "source": "https://api.nasdaq.com/api/quote/AMZN/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "CRM",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 6.71e-06,
+      "source": "https://api.nasdaq.com/api/quote/CRM/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "CSCO",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 6.1e-07,
+      "source": "https://api.nasdaq.com/api/quote/CSCO/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "GOOGL",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 0.0,
+      "source": "https://api.nasdaq.com/api/quote/GOOGL/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "IBM",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 1.343e-05,
+      "source": "https://api.nasdaq.com/api/quote/IBM/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "INTC",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 6.1e-07,
+      "source": "https://api.nasdaq.com/api/quote/INTC/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "META",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 2.441e-05,
+      "source": "https://api.nasdaq.com/api/quote/META/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "MSFT",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 7.32e-06,
+      "source": "https://api.nasdaq.com/api/quote/MSFT/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "NFLX",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 4.6e-07,
+      "source": "https://api.nasdaq.com/api/quote/NFLX/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "NVDA",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 4.88e-06,
+      "source": "https://api.nasdaq.com/api/quote/NVDA/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "ORCL",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 3.05e-06,
+      "source": "https://api.nasdaq.com/api/quote/ORCL/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    },
+    {
+      "symbol": "TSLA",
+      "verified_session": "2026-12-07",
+      "abs_close_difference_usd": 4.88e-06,
+      "source": "https://api.nasdaq.com/api/quote/TSLA/historical?assetclass=stocks&fromdate=2026-12-07&todate=2026-12-08&limit=2"
+    }
+  ]
+}
