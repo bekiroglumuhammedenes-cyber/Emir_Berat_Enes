@@ -62,7 +62,7 @@
             <form id="forecastForm"><div class="form-grid"><div class="field"><label for="forecastSymbol">Şirket</label><select id="forecastSymbol"></select></div><div class="field"><label for="forecastDays">İş günü (1–60)</label><input id="forecastDays" type="number" min="1" max="60" value="10"></div></div><div class="actions"><button class="button" type="submit">Tahmini getir</button></div></form><div class="result" id="forecastResult" aria-live="polite"></div>
           </div>
         </div>
-        <p class="hint" style="margin-top:18px">Yorum: API eğitim projesi içindir, yatırım tavsiyesi değildir. Makro modelin test R² değeri negatiftir; ARIMA, basit “yarın = bugün” tahmininden belirgin biçimde üstün çıkmamıştır.</p>
+        <p class="hint" style="margin-top:18px">Model değerlendirmesi (2020–2022 ortak test dönemi): naif “yarın = bugün” tahmininin ortalama MAPE değeri %1,866; Ridge %1,869, Random Forest %1,899. Bu pilotta öğrenen modeller referansı geçmemiştir; bunlar doğruluk yüzdesi veya yatırım sonucu değildir. Ayrıntı: <a href="https://github.com/bekiroglumuhammedenes-cyber/Emir_Berat_Enes/blob/main/analysis/model_evaluation_report.md">model değerlendirme raporu</a>. Eğitim amaçlıdır; yatırım tavsiyesi değildir.</p>
       </section>
     </main>
     <footer class="footer"><div class="footer-row"><div class="disclaimer"><strong>Kastamonu Üniversitesi · Tosya Meslek Yüksekokulu</strong><br>Robotik ve Yapay Zeka Bölümü · Yapay Zeka Uygulamaları dersi<br>Veri: <a href="https://www.kaggle.com/datasets/evangower/big-tech-stock-prices" target="_blank" rel="noreferrer">Kaggle · Big Tech Stock Prices</a> ve <a href="https://www.kaggle.com/datasets/sagarvarandekar/macroeconomic-factors-affecting-us-housing-prices" target="_blank" rel="noreferrer">Kaggle · US Macro-Economic Factors</a>.</div><div class="footer-links"><a href="notebooks/big_tech_stock_analysis_clean.ipynb">Colab notebook</a><a href="api/README.md">API kurulum rehberi</a><a href="slides/borsa_big_tech_sunum.html">Sunumu aç</a><a href="https://github.com/bekiroglumuhammedenes-cyber/Emir_Berat_Enes">Kaynak kod ve dosyalar</a></div></div></footer>
@@ -183,4 +183,3 @@
 </script>
 </body>
 </html>
-
