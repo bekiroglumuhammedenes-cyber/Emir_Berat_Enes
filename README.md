@@ -30,7 +30,7 @@ Makro tahmini ve ARIMA uçları FastAPI servisini kullanır. API paketi varsayı
 
 ## Veri kaynakları
 
-- Hisse verisi: [Kaggle — Big Tech Stock Prices](https://www.kaggle.com/datasets/evangower/big-tech-stock-prices). Kaynak veri 14 sembolün 2010–2023 arasındaki günlük OHLC, düzeltilmiş kapanış ve hacim alanlarını içerir.
+- Hisse verisi: [Kaggle — Big Tech Stock Prices](https://www.kaggle.com/datasets/evangower/big-tech-stock-prices). 14 sembollü dosya genel olarak 4 Ocak 2010'dan başlar; şirketlerin borsaya giriş tarihleri nedeniyle başlangıçları farklıdır. Tüm şirketlerin ortak son işlem tarihi 29 Aralık 2022'dir; META için dosyada 24 Ocak 2023'e kadar ek satırlar bulunur.
 - Projede temel alınan çalışma: [Kaggle — Big Tech Stock Analysis](https://www.kaggle.com/code/pinuto/big-tech-stock-analysis).
 - Makro verisi: [Kaggle — US Macro-Economic Factors data from 2002–2022](https://www.kaggle.com/datasets/sagarvarandekar/macroeconomic-factors-affecting-us-housing-prices).
 
