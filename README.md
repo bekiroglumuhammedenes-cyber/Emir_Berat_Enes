@@ -13,8 +13,6 @@ Kastamonu Üniversitesi Tosya Meslek Yüksekokulu Robotik ve Yapay Zeka Bölüm�
 
 ## Proje içeriği
 
-[14 şirketin test sonuçları ve 2027 senaryoları](https://bekiroglumuhammedenes-cyber.github.io/Emir_Berat_Enes/panel-14.html) sayfasında şirket bazında günlük tahmin hatası ve aylık senaryo aralıkları bulunur. 2 Ocak–8 Aralık 2026 testinde 3.290 günlük tahminin 1.168'i gerçekleşen fiyatın ±%1 aralığındaydı. [Günlük deney](analysis/panel/README.md) ve [2027 senaryosunun yöntem ve geçmiş dönem kontrolü](analysis/panel/SCENARIO.md) ayrı belgelenmiştir.
-
 Apple'ın bir sonraki işlem seansını tahmin eden deney için [yöntem ve sonuçlar](analysis/aapl/README.md), [veri denetimi](analysis/aapl/AAPL_VERI_KONTROLU.md) ve [çalıştırılmış pilot notebook](notebooks/aapl_pilot_verified.ipynb) bulunur. Üç yöntemin 752 doğrulama seansındaki en düşük MAE'si son kapanış kuralına aittir. Seçilen kural 2026'daki 234 tamamlanmış test seansında 3,5399 USD ortalama mutlak hata vermiştir.
 
 - [14 şirketin günlük hisse verileri](data/big_tech_stock_prices.csv)
